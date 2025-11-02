@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/main/main",
+    "pages/device/apply/apply",
+    "pages/device/activity/activity",
+    "pages/device/activitydetail/activitydetail",
+    "pages/device/conference/conference",
+    "pages/device/conferencedetail/conferencedetail",
+    "pages/device/my/my",
+    "pages/device/myconferencelist/myconferencelist",
+    "pages/device/property/property",
+    "pages/device/question/question",
+    "pages/device/resource/resource",
+    "pages/device/service/service",
+    "pages/device/servicedetail/servicedetail",
+    "pages/device/space/space",
+    "pages/device/spacereserve/spacereserve",
+    "pages/device/todo/todo",
+    "pages/device/todo/todo-add",
+    "pages/device/todo/todo-edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#f7982a",
+    "navigationBarTitleText": "创客+",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "list": [
+      {
+        "pagePath": "pages/main/main",
+        "text": "服务",
+        "iconPath": "images/xihuan.png",
+        "selectedIconPath": "images/xihuanfill.png"
+      },
+      {
+        "pagePath": "pages/device/activity/activity",
+        "text": "活动",
+        "iconPath": "images/biaoxing.png",
+        "selectedIconPath": "images/biaoxingfill.png"
+      },
+      {
+        "pagePath": "pages/device/my/my",
+        "text": "我发起的",
+        "iconPath": "images/yonghu.png",
+        "selectedIconPath": "images/yonghufill.png"
+      }
+    ],
+    "color": "#333",
+    "selectedColor": "#f7982a",
+    "backgroundColor": "#f6f6f6",
+    "borderStyle": "white"
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "sitemapLocation": "sitemap.json"
+}

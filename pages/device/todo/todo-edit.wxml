@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="form-container">
+    <view class="form-item">
+      <view class="form-label">项目ID</view>
+      <input class="form-input" type="text" placeholder="请输入项目ID" value="{{project_id}}" bindinput="inputProjectId"></input>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">任务标题</view>
+      <input class="form-input" type="text" placeholder="请输入任务标题" value="{{title}}" bindinput="inputTitle"></input>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">创建时间</view>
+      <picker mode="datetime" value="{{create_time}}" bindchange="bindDateChange" fields="second" start="1970-01-01 00:00:00" end="2100-12-31 23:59:59">
+        <view class="form-input">
+          {{create_time}}
+        </view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">上传图片</view>
+      <view class="upload-container">
+        <view class="upload-area" wx:if="{{!tempFilePath}}" bindtap="uploadImage">
+          <image src="../../../images/add.png" class="upload-icon"></image>
+          <text class="upload-text">点击上传图片</text>
+        </view>
+        <view class="image-preview" wx:else>
+          <image src="{{tempFilePath}}" mode="aspectFill" class="preview-image"></image>
+          <view class="remove-btn" bindtap="removeImage">
+            <image src="../../../images/guanbi1.png" class="remove-icon"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-buttons">
+      <button class="cancel-btn" bindtap="backToHome">取消</button>
+      <button class="submit-btn" bindtap="updateTodo">更新任务</button>
+    </view>
+  </view>
+</view>

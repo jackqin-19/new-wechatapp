@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="search-flex {{scrollTop>200?'tophide':''}}">
+    <view class="search-bar">
+      <input type="text" maxlength="20" placeholder="请输入项目ID或标题查询" value="{{searchText}}" bindinput="inputSearch"></input>
+      <button class="search-btn" bindtap="submitSearch" wx:if="{{showSearch}}">搜索</button>
+      <button class="clear-btn" bindtap="clearSearch" wx:if="{{searchText.length>0 && !showSearch}}">清除</button>
+    </view>
+    <button class="add-btn" bindtap="goToAdd">添加任务</button>
+  </view>
+  
+  <scroll-view class="container-body" scroll-y="true" scroll-top="{{scrollTop}}" bindscroll="scrollHandle">
+    <view class="todo-list" wx:if="{{todoList.length>0}}">
+      <view class="todo-item" wx:for="{{todoList}}" wx:key="{{item.id}}">
+        <view class="todo-content">
+          <view class="todo-header">
+            <view class="todo-title">{{item.title}}</view>
+            <view class="todo-actions">
+              <button class="edit-btn" bindtap="goToEdit" data-id="{{item.id}}">修改</button>
+              <button class="delete-btn" bindtap="deleteTodo" data-id="{{item.id}}">删除</button>
+            </view>
+          </view>
+          <view class="todo-info">
+            <text class="todo-project">项目ID：{{item.project_id}}</text>
+            <text class="todo-time">创建时间：{{item.create_time}}</text>
+          </view>
+          <view class="todo-image" wx:if="{{item.imageUrl}}">
+            <image src="{{item.imageUrl}}" mode="aspectFill" bindtap="viewImage" data-url="{{item.imageUrl}}"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>
+      <text>暂无任务记录</text>
+      <button class="add-first-btn" bindtap="goToAdd">添加第一个任务</button>
+    </view>
+    <view class="gototop {{scrollTop>200?'active':''}}" bindtap="goToTop"></view>
+  </scroll-view>
+</view>

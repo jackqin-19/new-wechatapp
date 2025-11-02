@@ -1,0 +1,86 @@
+//main.js
+//获取应用实例
+Page({
+  data: {
+    indexmenu:[],
+    imgUrls: []
+  },
+  onLoad:function(){
+    //生命周期函数--监听页面加载
+    this.fetchData();
+  },
+  fetchData:function(){
+    this.setData({
+      indexmenu:[
+        {
+          'icon':'../../images/icon_01.png',
+          'text':'众创空间',
+          'url':'space'
+        },
+        {
+          'icon':'../../images/icon_03.png',
+          'text':'服务集市',
+          'url':'service'
+        },
+        {
+          'icon':'../../images/icon_05.png',
+          'text':'会议室预定',
+          'url':'conference'
+        },
+        {
+          'icon':'../../images/icon_07.png',
+          'text':'云资源申请',
+          'url':'resource'
+        },
+        {
+          'icon':'../../images/icon_09.png',
+          'text':'园区问问',
+          'url':'question'
+        },
+        {
+          'icon':'../../images/icon_11.png',
+          'text':'物业服务',
+          'url':'property'
+        },
+        {
+          'icon':'../../images/icon_13.png',
+          'text':'入驻申请',
+          'url':'apply'
+        },
+        {
+          'icon':'../../images/icon_03.png',
+          'text':'任务管理',
+          'url':'todo'
+        }
+      ],
+      imgUrls: [
+        '../../images/banner_02.jpg',
+        'http://img06.tooopen.com/images/20160818/tooopen_sy_175866434296.jpg',
+        'http://img06.tooopen.com/images/20160818/tooopen_sy_175833047715.jpg'
+      ]
+    })
+  },
+  changeRoute:function(url){
+    wx.navigateTo({
+      url: `../device/${url}/${url}`
+    })
+  },
+  onReady:function(){
+    //生命周期函数--监听页面初次渲染完成
+  },
+  onShow :function(){
+    //生命周期函数--监听页面显示
+  },
+  onHide :function(){
+    //生命周期函数--监听页面隐藏
+  },
+  onUnload :function(){
+    //生命周期函数--监听页面卸载
+  },
+  onPullDownRefresh:function(){
+    //页面相关事件处理函数--监听用户下拉动作
+  },
+  onReachBottom:function(){
+    //页面上拉触底事件的处理函数
+  }
+})

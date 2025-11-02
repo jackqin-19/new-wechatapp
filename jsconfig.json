@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "*": [
+        "*",
+        "miniprogram/*"
+      ]
+    },
+    "lib": [
+      "ES6"
+    ]
+  },
+  "exclude": [
+    "node_modules"
+  ]
+}
