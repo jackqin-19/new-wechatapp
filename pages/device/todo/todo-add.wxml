@@ -20,16 +20,18 @@
     </view>
     
     <view class="form-item">
-      <view class="form-label">上传图片</view>
+      <view class="form-label">上传图片 (最多9张)</view>
       <view class="upload-container">
-        <view class="upload-area" wx:if="{{!tempFilePath}}" bindtap="uploadImage">
-          <image src="../../../images/add.png" class="upload-icon"></image>
-          <text class="upload-text">点击上传图片</text>
-        </view>
-        <view class="image-preview" wx:else>
-          <image src="{{tempFilePath}}" mode="aspectFill" class="preview-image"></image>
-          <view class="remove-btn" bindtap="removeImage">
-            <image src="../../../images/guanbi1.png" class="remove-icon"></image>
+        <view class="image-list">
+          <view class="image-item" wx:for="{{tempFilePaths}}" wx:key="{{index}}">
+            <image src="{{item}}" mode="aspectFill" class="preview-image"></image>
+            <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">
+              <image src="../../../images/guanbi1.png" class="remove-icon"></image>
+            </view>
+          </view>
+          <view class="upload-area" wx:if="{{tempFilePaths.length < 9}}" bindtap="uploadImage">
+            <image src="../../../images/add.png" class="upload-icon"></image>
+            <text class="upload-text">{{tempFilePaths.length}}/9</text>
           </view>
         </view>
       </view>

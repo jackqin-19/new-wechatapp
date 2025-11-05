@@ -87,9 +87,18 @@ Page({
     });
   },
   viewImage: function(e) {
-    const imgUrl = e.currentTarget.dataset.url;
-    wx.previewImage({
-      urls: [imgUrl]
-    });
+    const id = e.currentTarget.dataset.id;
+    const imgIndex = e.currentTarget.dataset.index;
+    
+    // 查找对应的任务项
+    let todoList = wx.getStorageSync('todoList') || [];
+    const todoItem = todoList.find(item => item.id === id);
+    
+    if (todoItem && todoItem.imageUrls && todoItem.imageUrls.length > 0) {
+      wx.previewImage({
+        urls: todoItem.imageUrls,
+        current: todoItem.imageUrls[imgIndex]
+      });
+    }
   }
 });

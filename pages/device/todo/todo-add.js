@@ -4,8 +4,8 @@ Page({
     project_id: '',
     title: '',
     create_time: '',
-    imageUrl: '',
-    tempFilePath: ''
+    imageUrls: [],
+    tempFilePaths: []
   },
   onLoad: function() {
     // 设置默认时间为当前时间
@@ -38,24 +38,40 @@ Page({
   },
   uploadImage: function() {
     const that = this;
+    const maxCount = 9 - that.data.tempFilePaths.length;
+    
+    if (maxCount <= 0) {
+      wx.showToast({
+        title: '最多只能上传9张图片',
+        icon: 'none'
+      });
+      return;
+    }
+    
     wx.chooseMedia({
-      count: 1,
+      count: maxCount,
       mediaType: ['image'],
       sourceType: ['album', 'camera'],
       success(res) {
-        const tempFilePath = res.tempFiles[0].tempFilePath;
+        const newTempFilePaths = res.tempFiles.map(file => file.tempFilePath);
+        const tempFilePaths = [...that.data.tempFilePaths, ...newTempFilePaths];
+        
         // 模拟上传到服务器，实际应该调用wx.uploadFile
         that.setData({
-          tempFilePath: tempFilePath,
-          imageUrl: tempFilePath // 在实际应用中，这里应该是服务器返回的图片URL
+          tempFilePaths: tempFilePaths,
+          imageUrls: tempFilePaths // 在实际应用中，这里应该是服务器返回的图片URLs数组
         });
       }
     });
   },
-  removeImage: function() {
+  removeImage: function(e) {
+    const index = e.currentTarget.dataset.index;
+    const tempFilePaths = this.data.tempFilePaths.filter((_, i) => i !== index);
+    const imageUrls = this.data.imageUrls.filter((_, i) => i !== index);
+    
     this.setData({
-      tempFilePath: '',
-      imageUrl: ''
+      tempFilePaths: tempFilePaths,
+      imageUrls: imageUrls
     });
   },
   submitForm: function() {
@@ -87,7 +103,7 @@ Page({
       project_id,
       title,
       create_time,
-      imageUrl
+      imageUrls: this.data.imageUrls
     };
     
     // 从本地存储获取现有任务列表

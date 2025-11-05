@@ -5,8 +5,8 @@ Page({
     project_id: '',
     title: '',
     create_time: '',
-    imageUrl: '',
-    tempFilePath: ''
+    imageUrls: [],
+    tempFilePaths: []
   },
   onLoad: function(options) {
     // 获取任务ID
@@ -22,8 +22,8 @@ Page({
         project_id: todoItem.project_id,
         title: todoItem.title,
         create_time: todoItem.create_time,
-        imageUrl: todoItem.imageUrl || '',
-        tempFilePath: todoItem.imageUrl || ''
+        imageUrls: todoItem.imageUrls || [],
+        tempFilePaths: todoItem.imageUrls || []
       });
     } else {
       wx.showToast({
@@ -55,28 +55,44 @@ Page({
   },
   uploadImage: function() {
     const that = this;
+    const maxCount = 9 - that.data.tempFilePaths.length;
+    
+    if (maxCount <= 0) {
+      wx.showToast({
+        title: '最多只能上传9张图片',
+        icon: 'none'
+      });
+      return;
+    }
+    
     wx.chooseMedia({
-      count: 1,
+      count: maxCount,
       mediaType: ['image'],
       sourceType: ['album', 'camera'],
       success(res) {
-        const tempFilePath = res.tempFiles[0].tempFilePath;
+        const newTempFilePaths = res.tempFiles.map(file => file.tempFilePath);
+        const tempFilePaths = [...that.data.tempFilePaths, ...newTempFilePaths];
+        
         // 模拟上传到服务器
         that.setData({
-          tempFilePath: tempFilePath,
-          imageUrl: tempFilePath
+          tempFilePaths: tempFilePaths,
+          imageUrls: tempFilePaths
         });
       }
     });
   },
-  removeImage: function() {
+  removeImage: function(e) {
+    const index = e.currentTarget.dataset.index;
+    const tempFilePaths = this.data.tempFilePaths.filter((_, i) => i !== index);
+    const imageUrls = this.data.imageUrls.filter((_, i) => i !== index);
+    
     this.setData({
-      tempFilePath: '',
-      imageUrl: ''
+      tempFilePaths: tempFilePaths,
+      imageUrls: imageUrls
     });
   },
   updateTodo: function() {
-    const { id, project_id, title, create_time, imageUrl } = this.data;
+    const { id, project_id, title, create_time } = this.data;
     
     // 表单验证
     if (!project_id) {
@@ -106,7 +122,7 @@ Page({
           project_id,
           title,
           create_time,
-          imageUrl
+          imageUrls: this.data.imageUrls
         };
       }
       return item;

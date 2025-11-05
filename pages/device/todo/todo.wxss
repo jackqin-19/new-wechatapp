@@ -124,17 +124,43 @@
   color: #666;
 }
 
-.todo-image {
+.todo-images {
   margin-top: 10rpx;
-  width: 100%;
-  height: 300rpx;
+  padding: 10rpx;
+  background-color: #f8f8f8;
   border-radius: 8rpx;
-  overflow: hidden;
 }
 
-.todo-image image {
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.grid-item {
+  width: 32%;
+  margin: 0.66%;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8rpx;
+}
+
+.grid-item image {
   width: 100%;
   height: 100%;
+  display: block;
+}
+
+.image-count {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 6rpx 12rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
 }
 
 .empty-tip {

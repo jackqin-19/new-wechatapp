@@ -23,8 +23,13 @@
             <text class="todo-project">项目ID：{{item.project_id}}</text>
             <text class="todo-time">创建时间：{{item.create_time}}</text>
           </view>
-          <view class="todo-image" wx:if="{{item.imageUrl}}">
-            <image src="{{item.imageUrl}}" mode="aspectFill" bindtap="viewImage" data-url="{{item.imageUrl}}"></image>
+          <view class="todo-images" wx:if="{{item.imageUrls && item.imageUrls.length > 0}}">
+            <view class="image-grid">
+              <view class="grid-item" wx:for="{{item.imageUrls}}" wx:for-item="img" wx:for-index="imgIndex" wx:key="{{imgIndex}}" wx:if="{{imgIndex < 4}}">
+                <image src="{{img}}" mode="aspectFill" bindtap="viewImage" data-url="{{img}}" data-index="{{imgIndex}}" data-id="{{item.id}}"></image>
+              </view>
+              <view class="image-count" wx:if="{{item.imageUrls.length > 4}}">+{{item.imageUrls.length - 4}}</view>
+            </view>
           </view>
         </view>
       </view>
